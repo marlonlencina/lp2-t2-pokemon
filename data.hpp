@@ -38,4 +38,10 @@ vector<Pokemon> all_pokemons = {
 
 vector<Pokemon> starter_pokemons(all_pokemons.begin(), all_pokemons.begin() + 3);
 
+void listAllPokemons(){
+    for(size_t i = 0; i < all_pokemons.size(); i++){
+        cout << "ID: " << i << " - " << all_pokemons[i].getName() << " | Tipo: " << getPokemonType(all_pokemons[i].getType()) << " | HP: " << all_pokemons[i].getHP() << endl;
+    }
+};
+
 #endif

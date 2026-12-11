@@ -8,6 +8,7 @@ using namespace std;
 #include <utility>
 #include <vector>
 
+
 const vector<pair<string, int>> types = {
     make_pair("Normal", 0),
     make_pair("Fogo", 1),

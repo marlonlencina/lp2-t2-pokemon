@@ -56,10 +56,10 @@ class Pokemon {
             cout << " - " << pk_target.getName() << " está fora de batalha. " << endl;
         };
 
-        int effectiveness_multiplier = typesTable[type][pk_target.getType()]; 
+        float effectiveness_multiplier = typesTable[type][pk_target.getType()]; 
         int damage = attack * effectiveness_multiplier;
 
-        int newHP = pk_target.getHP() - attack;
+        int newHP = pk_target.getHP() - damage;
 
         cout << " - " << name << " executou ataque em: " << pk_target.name << " - dano causado: " << damage << "." << " - multiplicador usado: " << effectiveness_multiplier << "." << endl;
 
