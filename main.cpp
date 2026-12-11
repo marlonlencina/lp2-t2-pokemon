@@ -10,11 +10,11 @@
 #include "state.hpp"
 
 #include "data_persistence.hpp"
-#include "menus.hpp"
 #include "operations.hpp"
+#include "menus.hpp"
 
 int main(){
-    saveData();
+    loadData();
     cout << "LP2 OOP -> Pókemon em C++" << endl;
     do{
         switch (active_menu)
@@ -32,5 +32,6 @@ int main(){
             break;
         }
     }while(SHUTDOWN_PROGRAM != true);
+    saveData();
     return 0;
 };

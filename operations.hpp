@@ -41,6 +41,7 @@ void createNewPlayer(vector<Player> &players){
 
     Player new_player(player_name, {choosen_pokemon});
     players.push_back(new_player);
+    saveData();
 
     cout << endl;
     cout << "| Uma nova jornada se inicia! | " << endl;
@@ -71,6 +72,7 @@ void addPokemonToTeam(){
 
     Pokemon new_pokemon = all_pokemons.at(pokemon_id);
     current_player.addPokemon(new_pokemon);
+    saveData();
     cout << "- Um pókemon foi adicionado a sua equipe." << endl;
 };
 
@@ -83,5 +85,6 @@ void removePokemonFromTeam(){
     cin >> pokemon_id;
 
     current_player.removePokemon(pokemon_id);
+    saveData();
     cout << "- Um pókemon foi removido da sua equipe." << endl;
 };
