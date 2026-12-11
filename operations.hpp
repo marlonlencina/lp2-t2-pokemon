@@ -1,5 +1,5 @@
 void battleSimulation(){
-    Player current_player = players.at(current_player_id);
+    Player& current_player = players.at(current_player_id);
 
     Pokemon pokemon_ally = current_player.getTeam().at(0);
     Pokemon pokemon_rival = opponent_NPC.getTeam().at(0);
@@ -19,9 +19,12 @@ void battleSimulation(){
 
     if(pokemon_rival.isUnableToFight()){
         cout << "| VITÓRIA! Você venceu. " << pokemon_ally.getName() << " venceu a batalha! |" << endl;
+        current_player.increaseWin();
     } else {
         cout << "| DERROTA! Rival venceu. " << pokemon_rival.getName() << " venceu a batalha! |" << endl;
+        current_player.increaseLose();
     }
+    saveData();
 };
 
 void createNewPlayer(vector<Player> &players){
@@ -64,16 +67,57 @@ int selectPlayer(vector<Player> players){
 
 void addPokemonToTeam(){
     Player& current_player = players.at(current_player_id);
-    listAllPokemons();
 
-    int pokemon_id;
-    cout << "Digite o ID: " << endl;
-    cin >> pokemon_id;
+    int random_pokemon_id = rand() % all_pokemons.size();
+    Pokemon new_pokemon = all_pokemons.at(random_pokemon_id);
 
-    Pokemon new_pokemon = all_pokemons.at(pokemon_id);
-    current_player.addPokemon(new_pokemon);
-    saveData();
-    cout << "- Um pókemon foi adicionado a sua equipe." << endl;
+    int odd_of_success = 20 + rand() % 61;
+
+    cout << "\nUm " << new_pokemon.getName() << " (" << getPokemonType(new_pokemon.getType()) << ") selvagem apareceu!" << endl;
+    cout << "Chance de captura: " << odd_of_success << "%" << endl;
+
+    int option = 1;
+    while(option != 0){
+        cout << "\n  1. Atirar Pokebola" << endl;
+        cout << "  0. Fugir" << endl;
+        cout << "Digite uma opção: ";
+        cin >> option;
+
+        if(option == 0){
+            cout << "- Você fugiu da captura." << endl;
+            return;
+        }
+
+        if(option != 1){
+            cout << "Opção inválida - Digite novamente. =)" << endl;
+            continue;
+        }
+
+        cout << "Atirando Pokebola" << flush;
+        for(int i = 0; i < 3; i++){
+            sleep(1);
+            cout << "." << flush;
+        }
+        cout << endl;
+
+        int random_number = rand() % 100;
+
+        if(random_number < odd_of_success){
+            current_player.addPokemon(new_pokemon);
+            saveData();
+            cout << endl;
+            cout << "========================================" << endl;
+            cout << "  SUCESSO! Você capturou " << new_pokemon.getName() << "!" << endl;
+            cout << "  Ele foi adicionado à sua equipe." << endl;
+            cout << "========================================" << endl;
+        } else {
+            cout << endl;
+            cout << "----------------------------------------" << endl;
+            cout << "  " << new_pokemon.getName() << " escapou!" << endl;
+            cout << "----------------------------------------" << endl;
+        }
+        return;
+    }
 };
 
 void removePokemonFromTeam(){

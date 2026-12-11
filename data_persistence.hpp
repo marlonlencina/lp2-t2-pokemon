@@ -23,10 +23,13 @@ void saveData(){
         return;
     }
 
-    file << "player_name,team" << endl;
+    file << "player_name,total_matches,wins,loses,team" << endl;
 
     for(int i = 0; i < players.size(); i++){
         file << players.at(i).getPlayerName() << ",";
+        file << players.at(i).getTotalMatches() << ",";
+        file << players.at(i).getWins() << ",";
+        file << players.at(i).getLoses() << ",";
 
         vector<Pokemon> team = players.at(i).getTeam();
         for(int j = 0; j < team.size(); j++){
@@ -52,12 +55,19 @@ void loadData(){
 
     while(getline(file, line)){
         stringstream line_ss(line);
-        string player_name, team_str;
+        string player_name, total_matches_str, wins_str, loses_str, team_str;
 
-        getline(line_ss, player_name, ','); // le ate encontrar , e salva em player name
-        getline(line_ss, team_str); // salva o restante
+        getline(line_ss, player_name, ',');
+        getline(line_ss, total_matches_str, ',');
+        getline(line_ss, wins_str, ',');
+        getline(line_ss, loses_str, ',');
+        getline(line_ss, team_str);
 
         if(player_name.empty()) continue;
+
+        int total_matches = stoi(total_matches_str);
+        int wins = stoi(wins_str);
+        int loses = stoi(loses_str);
 
         vector<Pokemon> team;
         stringstream team_ss(team_str);
@@ -68,7 +78,7 @@ void loadData(){
             if(idx != -1) team.push_back(all_pokemons.at(idx));
         }
 
-        players.push_back(Player(player_name, team));
+        players.push_back(Player(player_name, team, total_matches, wins, loses));
     }
 
     file.close();

@@ -13,9 +13,11 @@
 #include "operations.hpp"
 #include "menus.hpp"
 
+
 int main(){
+    srand(time(NULL));
     loadData();
-    cout << "LP2 OOP -> Pókemon em C++" << endl;
+    showBanner();
     do{
         switch (active_menu)
         {

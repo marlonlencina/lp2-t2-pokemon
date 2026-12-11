@@ -7,7 +7,10 @@ using namespace std;
 #include <string>
 #include <utility>
 #include <vector>
-
+#include <cstdlib>
+#include <ctime>
+#include <unistd.h>
+#include <time.h>
 
 const vector<pair<string, int>> types = {
     make_pair("Normal", 0),

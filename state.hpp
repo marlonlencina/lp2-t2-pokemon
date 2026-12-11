@@ -1,6 +1,12 @@
 #ifndef STATE_HPP
 #define STATE_HPP
 
+#include "global.hpp"
+#include "utils.hpp"
+#include "pokemon.hpp"
+#include "player.hpp"
+#include "data.hpp"
+
 enum class MENU_OPTION {
     BASE, PLAYER, MANAGE_TEAM, BATTLE
 };
